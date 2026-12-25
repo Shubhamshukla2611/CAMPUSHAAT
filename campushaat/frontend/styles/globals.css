@@ -1,0 +1,683 @@
+@import "tailwindcss";
+
+/* =========================================================
+   CAMPUSHAAT DESIGN SYSTEM
+   -------------------------------------------------------------
+   Visual source of truth: Stitch project "Pixel Perfect Dashboard"
+   (projects/7622826422898736329) — the "Academic Marketplace"
+   design system tokens baked into that project's own finalized
+   screens (Product Details, Create Listing, Login, Profile,
+   Messaging, Landing), matched verbatim from their Tailwind
+   config blocks.
+   Typography: DM Serif Display (editorial) + Manrope (UI/body) —
+   those screens' own font-family override of the design system.
+   Palette: olive-green primary, warm-cream surfaces, no distinct
+   "verified" or "price" accent — price renders in primary; this
+   project has no per-listing verified-seller badge anywhere.
+   Single-pixel borders (outline-variant).
+   ========================================================= */
+
+:root {
+  /* ---------- Brand / Primary (Olive green) ---------- */
+
+  --primary: #33450d;
+  --primary-container: #4a5d23;
+  --on-primary: #ffffff;
+  --on-primary-container: #bed58e;
+  --primary-fixed: #d4eca2;
+  --primary-fixed-dim: #b8cf88;
+  --on-primary-fixed: #141f00;
+  --on-primary-fixed-variant: #3b4d14;
+  --inverse-primary: #b8cf88;
+  --surface-tint: #52652a;
+
+  /* ---------- Secondary (Neutral warm grey) ---------- */
+
+  --secondary: #605e5b;
+  --secondary-container: #e6e2dd;
+  --on-secondary: #ffffff;
+  --on-secondary-container: #666460;
+  --secondary-fixed: #e6e2dd;
+  --secondary-fixed-dim: #c9c6c1;
+  --on-secondary-fixed: #1c1c19;
+  --on-secondary-fixed-variant: #484743;
+
+  /* ---------- Tertiary (Cream/tan) ---------- */
+
+  --tertiary: #423f38;
+  --tertiary-container: #59564f;
+  --on-tertiary: #ffffff;
+  --on-tertiary-container: #d1cbc3;
+  --tertiary-fixed: #e8e2d9;
+  --tertiary-fixed-dim: #cbc6bd;
+  --on-tertiary-fixed: #1d1b16;
+  --on-tertiary-fixed-variant: #494640;
+
+  /* ---------- Error ---------- */
+
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+
+  /* ---------- Surfaces ---------- */
+
+  --surface: #fcf9f8;
+  --surface-dim: #dcd9d9;
+  --surface-bright: #fcf9f8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3f2;
+  --surface-container: #f0eded;
+  --surface-container-high: #eae7e7;
+  --surface-container-highest: #e4e2e1;
+  --surface-variant: #e4e2e1;
+  --background: #fcf9f8;
+
+  /* ---------- On surfaces ---------- */
+
+  --on-surface: #1b1c1c;
+  --on-surface-variant: #45483c;
+  --on-background: #1b1c1c;
+  --inverse-surface: #303030;
+  --inverse-on-surface: #f3f0f0;
+
+  /* ---------- Outlines ---------- */
+
+  --outline: #76786b;
+  --outline-variant: #c6c8b8;
+
+  /* ---------- Brand-neutral hex aliases ----------
+     Kept by name for existing consumers (BrandMark, PriceTag,
+     Card, footer status dot); values now point at the Academic
+     Marketplace tokens above rather than the old indigo/emerald/
+     amber palette. This project has no distinct "verified" or
+     "price" accent color, so both alias to primary/on-surface. */
+
+  --ink-strong: #1b1c1c;
+  --ink-muted: #45483c;
+  --price-hex: #33450d;
+  --border-hex: #c6c8b8;
+  --page-hex: #fcf9f8;
+  --verified-hex: #33450d;
+  --verified-hex-alt: #4a5d23;
+
+  /* ---------- Typography families (kept by name) ---------- */
+
+  --font-display-family: var(--font-display);
+  --font-body-family: var(--font-body);
+
+  /* ---------- Spacing (Academic Marketplace scale) ---------- */
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-base: 0.25rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 5rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* ---------- Shape ---------- */
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+
+  /* ---------- Elevation ---------- */
+
+  --elevation-subtle: 0px 4px 12px rgba(74, 93, 35, 0.08);
+  --elevation-card: 0px 4px 12px rgba(74, 93, 35, 0.08);
+  --elevation-hover: 0px 12px 32px rgba(0, 0, 0, 0.1);
+
+  /* ---------- Layout ---------- */
+
+  --content-max-width: 1280px;
+  /* ---------- Closing band ----------
+     The olive the app already wears on its buttons and active nav pill
+     (`--primary-container`), so the footer reads as the same family as
+     everything above it. Deliberately between two rejected extremes:
+     `--primary` #33450d was too saturated for a band this tall, and the
+     landing page's #28311a too heavy — it stopped looking like a footer
+     and started looking like a separate dark page. */
+
+  --olive-deep: #4a5d23;
+  --on-olive-deep: #ffffff;
+  --on-olive-deep-soft: #dce4c6;
+  --content-padding: clamp(1rem, 4vw, 1.5rem);
+}
+
+/* =========================================================
+   TAILWIND THEME TOKENS
+   ========================================================= */
+
+@theme inline {
+  /* Colors */
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary: var(--on-primary);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-primary-fixed-dim: var(--primary-fixed-dim);
+  --color-on-primary-fixed: var(--on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--on-primary-fixed-variant);
+  --color-inverse-primary: var(--inverse-primary);
+  --color-surface-tint: var(--surface-tint);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary: var(--on-secondary);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-secondary-fixed: var(--secondary-fixed);
+  --color-secondary-fixed-dim: var(--secondary-fixed-dim);
+  --color-on-secondary-fixed: var(--on-secondary-fixed);
+  --color-on-secondary-fixed-variant: var(--on-secondary-fixed-variant);
+
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-tertiary-fixed: var(--tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--tertiary-fixed-dim);
+  --color-on-tertiary-fixed: var(--on-tertiary-fixed);
+  --color-on-tertiary-fixed-variant: var(--on-tertiary-fixed-variant);
+
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-variant: var(--surface-variant);
+  --color-background: var(--background);
+
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-background: var(--on-background);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-muted: var(--ink-muted);
+  --color-price: var(--price-hex);
+  --color-border-hex: var(--border-hex);
+  --color-page: var(--page-hex);
+  --color-verified: var(--verified-hex);
+  --color-verified-alt: var(--verified-hex-alt);
+
+  /* Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-full: var(--radius-full);
+
+  /* Font families */
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  /* Container */
+  --container-max: var(--content-max-width);
+}
+
+/* =========================================================
+   BASE
+   -------------------------------------------------------------
+   Wrapped in Tailwind's own `base` layer (not left unlayered)
+   so these element resets sit BELOW `@layer utilities` in the
+   cascade. Unlayered CSS beats every layered rule regardless of
+   specificity or source order — with this block unlayered, the
+   bare `a { color: inherit }` reset silently won over every
+   Tailwind `text-*` utility applied to an `<a>`, which is why
+   nav links, footer links and CTA `<Link>`s were rendering in
+   `--lp-ink` (or whatever ancestor set `color`) instead of the
+   color their own utility class specified.
+   ========================================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-height: 100%;
+    background: var(--page-hex);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+
+    /* `next/font` declares --font-display / --font-body on <body> (the
+       root layout puts the generated `.variable` classes there), so the
+       two aliases must be re-declared HERE rather than only on :root.
+       Resolved at :root they capture an empty value — the variables do
+       not exist that high in the tree — which silently dropped every
+       rule that reads them, including this element's own font-family
+       and all the .ui-* / .display-* / .heading-* utilities below, back
+       to the browser's default sans stack. Declaring them on <body>
+       resolves them where the variables actually live and lets every
+       descendant inherit the real value. */
+    --font-display-family: var(--font-display);
+    --font-body-family: var(--font-body);
+
+    background: var(--page-hex);
+    color: var(--on-surface);
+
+    font-family: var(--font-body-family);
+    font-size: 16px;
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* =========================================================
+   TYPOGRAPHY UTILITIES
+   -------------------------------------------------------------
+   Display (editorial): DM Serif Display, regular weight.
+   UI / body (everything else): Manrope.
+   These are CSS class mirrors of the Stitch type tokens,
+   remapped onto the finalized font families.
+   ========================================================= */
+
+/* Display / editorial — DM Serif Display, regular weight only. */
+.display-xl {
+  font-family: var(--font-display-family);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.display-lg {
+  font-family: var(--font-display-family);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.heading-xl {
+  font-family: var(--font-display-family);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.heading-lg {
+  font-family: var(--font-display-family);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.heading-md {
+  font-family: var(--font-display-family);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* UI / body — Manrope. */
+.ui-display {
+  font-family: var(--font-body-family);
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.ui-headline-lg {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.ui-headline-md {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.ui-headline-sm {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.ui-title {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.ui-body-lg {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.ui-body {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ui-body-sm {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.ui-caption {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.33;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ui-cta {
+  font-family: var(--font-body-family);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.ui-price-lg {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.ui-price {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.ui-label {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.33;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.body-copy {
+  color: var(--on-surface-variant);
+  line-height: 1.65;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-family: var(--font-body-family);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   LANDING PAGE COLOR SYSTEM  (public "/" only)
+   -------------------------------------------------------------
+   Scoped to `.landing-root`, so nothing here can reach the
+   authenticated screens — they keep the Academic Marketplace
+   tokens declared above, untouched.
+
+   The landing page previously rendered every ground, panel and
+   card within 7 levels of the page cream (measured contrast 1.03
+   -> 1.05), so sections, cards and surfaces optically merged into
+   one sheet. These tokens rebuild that as a real tonal ladder:
+
+     base  -> band   17 levels   alternating section grounds
+     base  -> panel  32 levels   feature panels read as surfaces
+     panel -> card   48 levels   cards lift off their panel
+     card  -> line   68 levels   borders are actually visible
+
+   Warm cream + olive identity is kept: every neutral is warm
+   (yellow-leaning), and the accent ladder is the brand olive.
+   Text tokens are warm neutrals rather than blue-grey, and all
+   clear WCAG AA on every surface they are used on:
+   ink 16.3:1, body 8.0:1, muted 5.4:1 on base.
+   ========================================================= */
+
+.landing-root {
+  /* Surfaces, lightest to deepest */
+  --lp-base: #f9f6ef;
+  --lp-band: #f1ebde;
+  --lp-panel: #e9e1cf;
+  --lp-card: #ffffff;
+
+  /* Olive-tinted surfaces: the seller CTA panel sits one step toward
+     the brand green so it reads as the turn into the conversion
+     sequence rather than repeating the neutral Safety panel. */
+  --lp-panel-olive: #e4e9d3;
+
+  /* Olive-tinted inset for icon discs */
+  --lp-disc: #dce4c6;
+
+  /* Hairlines — darkened from the original #dcd2bb/#cbc0a2 (1.1-1.4:1
+     against every surface they sit on, so the 1px section/card/divider
+     borders were technically present but effectively invisible, which
+     read as sections/cards merging into one sheet). Retuned to sit at
+     ~1.5-2.7:1 against base/band/panel/card so a hairline is always a
+     hairline, not a defined-but-invisible border. */
+  --lp-line: #b8a97f;
+  --lp-line-strong: #a69669;
+
+  /* Brand olive ladder */
+  --lp-olive: #3e4e20;
+  --lp-olive-hover: #33411a;
+  --lp-olive-deep: #28311a;
+  --lp-olive-soft: #5c6d3b;
+
+  /* Type */
+  --lp-ink: #1c1910;
+  --lp-body: #514b3d;
+  --lp-muted: #6c6453;
+  --lp-on-dark: #f7f4ea;
+  --lp-on-dark-soft: #c7d1ab;
+
+  /* Elevation — warm, olive-tinted, never neutral grey */
+  --lp-shadow-card: 0 1px 2px rgba(62, 78, 32, 0.05),
+    0 8px 20px -12px rgba(62, 78, 32, 0.16);
+  --lp-shadow-cta: 0 2px 4px rgba(40, 49, 26, 0.18),
+    0 10px 24px -10px rgba(40, 49, 26, 0.42);
+}
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   SELECTION
+   ========================================================= */
+
+::selection {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   PAGE TRANSITIONS
+   -------------------------------------------------------------
+   Applied by `app/template.tsx`, which remounts on every route
+   change and so replays this animation as each page arrives.
+
+   Kept deliberately restrained — a short fade with a small rise.
+   The transform is transient (no `forwards` fill), so the wrapper
+   carries no transform at rest and `position: fixed` / `sticky`
+   descendants anchor to the viewport normally once it finishes.
+   ========================================================= */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-transition {
+  animation: page-enter 240ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Anything that scrolls its own region (the chat pane) must not be
+   clipped by the wrapper, and the wrapper must not become a scroll
+   container itself. */
+.page-transition {
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   ICON FONT GUARD
+   -------------------------------------------------------------
+   Material Symbols glyphs are addressed by ligature name, so the
+   element's text content is a word ("more_horiz", "arrow_back").
+   The stylesheet link uses `display=block` so that word is never
+   painted, but if the font fails outright — offline, CDN blocked —
+   the fallback face would still lay the word out at full text
+   width and break the layout around it.
+
+   Every Material Symbol is drawn on a square em box, so pinning the
+   box to 1em square and clipping keeps a failed load contained to
+   the space the glyph would have occupied.
+   ========================================================= */
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  max-width: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  font-variant-ligatures: common-ligatures;
+  line-height: 1;
+}
+
+/* =========================================================
+   CONTENT SELECTION
+   -------------------------------------------------------------
+   Text selection is disabled site-wide at the owner's request, to
+   discourage casual copying of listing and marketing copy.
+
+   Form controls are exempted deliberately: `user-select: none` on an
+   input breaks the things people expect to work while typing —
+   double-click to select a word, drag to correct a typo, select-all
+   before replacing a value. Blocking copy is not worth breaking the
+   create-listing form and every search field, so inputs, textareas
+   and anything explicitly marked `[contenteditable]` keep normal
+   selection behaviour.
+
+   Worth knowing: this only stops casual selection. The text is still
+   in the HTML, so view-source, devtools, reader mode, print and any
+   scraper read it exactly as before — it is a speed bump, not
+   protection.
+   ========================================================= */
+
+@layer base {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}

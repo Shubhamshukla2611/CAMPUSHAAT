@@ -1,0 +1,27 @@
+/* WarpText — vendored from React Bits (reactbits.dev).
+
+   Wrapped in `@layer components` for the same reason every other
+   vendored component here is: Tailwind v4 keeps its utilities in
+   `@layer utilities`, and unlayered CSS outranks every layered rule
+   regardless of specificity. Unlayered, `.warp-text`'s `min-height`
+   would fight any sizing utility a caller passes through `className`. */
+
+@layer components {
+  .warp-text {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 220px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: inherit;
+  }
+
+  .warp-text canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}

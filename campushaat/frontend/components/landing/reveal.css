@@ -1,0 +1,37 @@
+/* Scroll reveal for the landing page.
+
+   Layered, like `pixel-card.css`, so Tailwind utilities on the same
+   element still win — unlayered rules outrank every layered one.
+
+   The hidden state carries no transition and the shown state does. That
+   is deliberate: `Reveal` starts every element visible and only drops
+   the ones below the fold into the hidden state after mount, so hiding
+   must be instantaneous. If hiding animated too, an element sitting
+   just past the fold would visibly fade *out* the moment the page
+   loaded if the reader scrolled into it fast enough. */
+
+@layer components {
+  .reveal[data-reveal='hidden'] {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .reveal[data-reveal='shown'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Reduced motion is also handled in JS — the component never leaves
+     the idle state there — but this covers the stylesheet on its own. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal[data-reveal='hidden'],
+    .reveal[data-reveal='shown'] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}

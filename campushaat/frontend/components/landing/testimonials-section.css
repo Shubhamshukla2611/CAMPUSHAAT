@@ -1,0 +1,67 @@
+/* Testimonial marquee.
+
+   Layered so Tailwind utilities on the same elements still win.
+
+   The track holds the quote list twice and slides exactly -50%, which
+   lands the second copy where the first began — so the loop is seamless
+   with no jump. That is also why the duplicate must be `aria-hidden`:
+   it is the same six quotes again, and a screen reader should not read
+   them twice.
+
+   Reduced motion stops the animation rather than hiding the row. The
+   quotes are content, not decoration, so they stay readable and the
+   track simply becomes a normal horizontally scrollable strip. */
+
+@layer components {
+  .marquee {
+    overflow: hidden;
+    /* Fades both ends into the page ground instead of cutting the
+       quotes off at a hard edge. */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 46s linear infinite;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .marquee-track {
+      animation: none;
+    }
+  }
+}

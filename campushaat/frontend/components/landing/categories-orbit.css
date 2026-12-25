@@ -1,0 +1,91 @@
+/* Scroll-driven orbit for the categories section.
+
+   Layered so Tailwind utilities on the same elements still win.
+
+   Two mutually exclusive layouts, and the split is the same on both
+   sides so nothing can fall between them:
+
+     - animated, only at `lg`+ AND when motion is welcome;
+     - static, at any smaller width OR when reduced motion is asked for.
+
+   The static side must be a single rule set covering both conditions.
+   An earlier version scoped it to `prefers-reduced-motion` alone, which
+   left phones in a half state: the `min-width` block no longer applied,
+   so the tiles were back in flow, but the component's inline
+   `transform` and hub `opacity` were still on them — the heading
+   rendered fully transparent and every tile sat offset by its own
+   `translate(-50%, -50%)`.
+
+   `!important` is required here rather than sloppy: the transform, the
+   ring sizes and the hub opacity are all inline styles written by the
+   component, and inline styles outrank any stylesheet rule without it.
+
+   `grid-template-columns` is deliberately absent — the element carries
+   Tailwind's responsive `grid-cols-*`, and an important `display: grid`
+   from this layer is enough to switch it on without also freezing the
+   column count here. */
+
+@layer components {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .orbit-runway {
+      height: 260vh;
+    }
+
+    .orbit-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .orbit-tiles {
+      position: absolute;
+      inset: 0;
+    }
+
+    .orbit-tile {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+    }
+
+    .orbit-hub {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  @media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+    .orbit-runway {
+      height: auto !important;
+    }
+
+    .orbit-stage {
+      position: static !important;
+      height: auto !important;
+      display: block !important;
+    }
+
+    .orbit-hub {
+      position: static !important;
+      transform: none !important;
+      opacity: 1 !important;
+      max-width: 42rem !important;
+      text-align: left;
+    }
+
+    .orbit-tiles {
+      position: static !important;
+      display: grid !important;
+      gap: 1.25rem;
+      margin-top: 3.5rem;
+    }
+
+    .orbit-tile {
+      position: static !important;
+      transform: none !important;
+      width: auto !important;
+    }
+  }
+}

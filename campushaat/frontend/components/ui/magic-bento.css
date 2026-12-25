@@ -1,0 +1,171 @@
+/* MagicBento — vendored from React Bits (reactbits.dev).
+
+   Wrapped in `@layer components` for the same reason every other
+   vendored component here is: Tailwind v4 keeps its utilities in
+   `@layer utilities`, and unlayered CSS outranks every layered rule
+   regardless of specificity.
+
+   Departs from upstream's CSS in three ways:
+
+     1. No hardcoded dark-card / purple palette. Upstream's cards are
+        `#120F17` with white text and a purple glow baked directly
+        into this file — usable only on a dark surface. Every color
+        here now comes from the instance: `background`/`border` are
+        set inline by `MagicBentoCard` (see its `backgroundColor` /
+        `borderColor` props), and the border-glow ring below reads
+        `var(--glow-color)`, which upstream sets per-card but then
+        never actually references in its own CSS — the `glowColor`
+        prop recolors the JS-driven particles and click ripple only,
+        never the border glow itself. Reading the variable here fixes
+        that as a side effect of removing the hardcoded purple.
+
+     2. The global spotlight is `mix-blend-mode: normal`, not
+        upstream's `screen`. `screen` only brightens, which is
+        invisible over a light ground — this project's landing page is
+        cream, not the dark backdrop upstream's demo assumes, and
+        there is no dark-surface use of this component here to keep a
+        `screen` branch for.
+
+     3. `grid-auto-rows` is fixed at the `lg` breakpoint rather than
+        left to content. The `nth-child` spans below give two cards a
+        2×2 footprint — for that to read as one contiguous block
+        rather than an accidental collision of variable-height rows,
+        every row in the grid needs to agree on a height, which only
+        a fixed `grid-auto-rows` guarantees. */
+
+@layer components {
+  .magic-bento-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .magic-bento-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Tailored to exactly six children — the shape below only makes
+     sense for that count. See the doc comment on `MagicBentoGrid` in
+     `magic-bento.tsx`.
+
+     Two rows of four columns, every cell one row tall: the third and
+     fourth cards each take a double-width column instead of a 2×2
+     footprint, so the row alternates narrow/narrow/wide and then
+     wide/narrow/narrow rather than stacking. */
+  @media (min-width: 1024px) {
+    .magic-bento-grid {
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(200px, auto);
+    }
+
+    .magic-bento-grid > :nth-child(3) {
+      grid-column: span 2;
+    }
+
+    .magic-bento-grid > :nth-child(4) {
+      grid-column: span 2;
+    }
+  }
+
+  .magic-bento-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 1.5rem;
+    transition: box-shadow 0.3s ease;
+
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-intensity: 0;
+    --glow-radius: 200px;
+  }
+
+  /* Optional per-card background art — an oversized watermark icon,
+     in this codebase's case. `MagicBentoCard` only renders this
+     wrapper when a caller passes `background`; it owns the
+     positioning and stacking, the caller's node owns its own size,
+     offset and opacity. Sits below `--border-glow`'s ring (z-index 1)
+     and the real content (z-index 2), and outside the flex column
+     below so it never takes up a `gap` slot. */
+  .magic-bento-card__background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .magic-bento-card__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    /* Centred rather than upstream's `space-between` (icon flush to
+       the top, copy flush to the bottom): this section's copy is
+       short — an icon, a title, one line of body text — and on the
+       two cards given a 2×2 footprint, stretching that little content
+       to the box's full height left a bare gap between the icon and
+       the text big enough to read as an unfinished card rather than a
+       deliberately roomy one. */
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .magic-bento-card--border-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: radial-gradient(
+      var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+      rgba(var(--glow-color), calc(var(--glow-intensity) * 0.9)) 0%,
+      rgba(var(--glow-color), calc(var(--glow-intensity) * 0.45)) 30%,
+      transparent 60%
+    );
+    border-radius: inherit;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .magic-bento-card--border-glow:hover {
+    box-shadow: 0 12px 32px -12px rgba(var(--glow-color), 0.35);
+  }
+
+  .magic-bento-particle {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .magic-bento-spotlight {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 200;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: normal;
+  }
+
+  .magic-bento-section {
+    position: relative;
+  }
+
+  /* The whole effect is pointer-driven decoration — dropped rather
+     than slowed, same as `BorderGlow` and `PixelCard`. */
+  @media (prefers-reduced-motion: reduce) {
+    .magic-bento-card--border-glow::after {
+      display: none;
+    }
+  }
+}
